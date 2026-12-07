@@ -150,7 +150,7 @@ export function QaChat() {
         <div className="flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-emerald-700" />
           <p className="text-sm font-semibold text-emerald-800">
-            Demo Licensing Support — WhatsApp-style Q&amp;A
+            Demo licensing support
           </p>
         </div>
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">

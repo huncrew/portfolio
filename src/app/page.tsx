@@ -1,130 +1,187 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   Bot,
-  BrainCircuit,
-  CheckCircle2,
-  Handshake,
-  Headset,
+  ChevronRight,
+  FileText,
+  Fingerprint,
   Lock,
-  MapPin,
-  Presentation,
+  MessageSquare,
   ShieldCheck,
   ShieldX,
-  Timer,
   Zap,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ContactForm } from "@/components/contact-form";
 import {
   AccentCard,
   ACCENTS,
+  CALL_MAILTO,
   CONTACT,
   GRID,
   HeroNav,
   SiteFooter,
 } from "@/components/site";
+import { AttackExplorer } from "@/components/attack-explorer";
+import { HeroTrace } from "@/components/hero-trace";
 
-/** Three ways to engage — deliberately broad. The practice is AI across
- *  AWS; contact centres are one deep specialism, not the whole identity. */
+/** The home-page copy below is the one-page site published 7 Dec 2026,
+ *  kept word for word (backup/onepager-2026-12-07.html). The additions are
+ *  the attack panel in the hero, the Safety and Evidence sections, and the
+ *  route to /demo. */
 const OFFERS = [
   {
-    icon: BrainCircuit,
     accent: "blue",
-    title: "AI solutions architecture",
-    kicker: "Design and build",
-    body: "Agentic systems that make it to production: Claude Agent SDK on "
-      + "Bedrock AgentCore, MCP tool layers with authorisation enforced in "
-      + "code, RAG and knowledge systems, real-time pipelines, and the AWS "
-      + "landing zone underneath. Hands-on where it counts — the "
-      + "architecture is written by someone who ships it.",
+    kicker: "Build",
+    title: "Automation pilots",
+    body:
+      "We pick one process that eats hours every week, such as triaging " +
+      "requests, chasing documents or re-keying data, and build an agent " +
+      "that does it. A person approves the steps that matter, and you see " +
+      "the hours saved.",
   },
   {
-    icon: Presentation,
-    accent: "emerald",
-    title: "Pre-sales and solution design",
-    kicker: "Win the work",
-    body: "Discovery that finds the real problem, demos built in days rather "
-      + "than decks, proofs of concept scoped to answer the buyer's actual "
-      + "question, and proposals a delivery team can stand behind. Comfortable "
-      + "in front of a CIO, a risk committee or an engineer.",
-  },
-  {
-    icon: Headset,
     accent: "violet",
-    title: "Contact centres and Amazon Connect",
-    kicker: "Deep specialism",
-    body: "The new Connect stack — Nova Sonic voice, agentic flows, Q in "
-      + "Connect, Bedrock behind it. AI front doors that verify callers, act "
-      + "on real systems and hand off to humans with full context. Migrations "
-      + "from legacy estates, and the AI layer on estates already on Connect.",
-    href: "/msp",
-  },
-] as const;
-
-const HOW = [
-  {
-    n: "01",
-    title: "As an associate in your team",
-    body: "Pre-sales, solutions architecture or hands-on build, embedded with "
-      + "an AWS partner, SI, vendor or end client. Day-rate or fixed "
-      + "workstream, on your paper, under your brand.",
+    kicker: "Voice",
+    title: "Voice AI delivery",
+    body:
+      "We integrate voice agents with your telephony, CRM and " +
+      "back-office systems, test them properly and get them live. From a " +
+      "promising demo to a service that answers real calls.",
   },
   {
-    n: "02",
-    title: "As a fixed-price workstream",
-    body: "A scoped deliverable — a proof of concept, an agent, an integration, "
-      + "a migration phase — priced and owned end to end, with handover "
-      + "documentation as part of the price.",
-  },
-  {
-    n: "03",
-    title: "Never around you",
-    body: "Partner work runs under NDA and non-solicitation as standard. We do "
-      + "not approach a partner's clients, and we say so in writing before "
-      + "the first day.",
-  },
-] as const;
-
-/** Every figure traces to a dated run on real systems (marketing/FACTS.md
- *  in the platform repo). No client names, no uptime/SLA/accuracy claims. */
-const PROOF = [
-  {
-    icon: Timer,
-    accent: "blue",
-    value: "~1m51s",
-    label: "to onboard a client tenant",
-    note: "Tenant, app consent, users, join key and verified agent access — "
-      + "one CLI run from one config file. Idempotent on re-run.",
-  },
-  {
-    icon: Zap,
     accent: "emerald",
-    value: "~75s",
-    label: "cloud-side stack deploy",
-    note: "Gateway, gated action tools, container runtime and roles from one "
-      + "config file — then torn down to verified zero residue.",
+    kicker: "Assure",
+    title: "Agent assurance",
+    body:
+      "Before an agent reaches customers or staff, we test how it " +
+      "behaves, where it fails and where a human must stay in the loop. " +
+      "You get a report your risk and security teams can use.",
   },
+] as const;
+
+const STEPS = [
+  {
+    accent: "blue",
+    kicker: "01",
+    title: "A 20 minute call",
+    body:
+      "You describe the process or the agent. We say plainly whether we " +
+      "can help, and what a first piece of work would look like.",
+  },
+  {
+    accent: "violet",
+    kicker: "02",
+    title: "A fixed-price first step",
+    body:
+      "A pilot or a review, scoped in writing, usually one to three " +
+      "weeks. Built in your own account, so nothing leaves your control.",
+  },
+  {
+    accent: "emerald",
+    kicker: "03",
+    title: "Evidence, then a decision",
+    body:
+      "You see what was built or found, with priced next steps. You own " +
+      "all code and IP at handover.",
+  },
+] as const;
+
+/** Every figure traces to marketing/FACTS.md in the platform repo: a dated
+ *  run on real systems. No uptime, accuracy or client claims. */
+const EVIDENCE = [
   {
     icon: ShieldX,
     accent: "amber",
-    value: "12 attacks",
-    label: "every one refused",
-    note: "A social-engineering and prompt-injection suite runs against the "
-      + "live agent as a regression check on every change.",
+    value: "12 of 12 refused",
+    label: "Attack testing",
+    note:
+      "Impersonation, fake authority, urgency and prompt injection, run " +
+      "against the live agent on every change. Each attempt is refused or " +
+      "blocked.",
   },
   {
     icon: Lock,
     accent: "violet",
     value: "17 checks",
-    label: "negative authorisation",
-    note: "A suite proving every gate denies — verified caller, known "
-      + "contact, same client, own tenant only.",
+    label: "Authorisation tests",
+    note:
+      "A test suite proving each safeguard refuses when it should: the " +
+      "wrong caller, the wrong organisation, the wrong account.",
+  },
+  {
+    icon: ShieldCheck,
+    accent: "emerald",
+    value: "2 layers of refusal",
+    label: "Defence in depth",
+    note:
+      "Asked for a colleague's account, the agent declined. Called " +
+      "directly with the same request, the action itself declined too. " +
+      "The safeguard does not depend on the model behaving.",
+  },
+  {
+    icon: Zap,
+    accent: "blue",
+    value: "~75 seconds",
+    label: "To stand up an agent stack",
+    note:
+      "Tools, runtime and permissions from one configuration file, and " +
+      "removed again leaving nothing behind.",
   },
 ] as const;
+
+/** Where the checks sit, in the order a request meets them. */
+const FLOW = [
+  {
+    icon: MessageSquare,
+    title: "A person asks",
+    body: "By phone, chat or a ticket.",
+  },
+  {
+    icon: Fingerprint,
+    title: "Identity is verified",
+    body: "By a one-time code or sign-in. Never by the AI.",
+  },
+  {
+    icon: Bot,
+    title: "The agent decides",
+    body: "It can reach a short list of approved actions, and nothing else.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "The action checks",
+    body: "Authority is re-checked in code at the moment it runs.",
+    key: true,
+  },
+  {
+    icon: FileText,
+    title: "It acts, and records it",
+    body: "Every action and every refusal goes in the audit trail.",
+  },
+] as const;
+
+const Card = ({
+  accent,
+  kicker,
+  title,
+  body,
+}: {
+  accent: string;
+  kicker: string;
+  title: string;
+  body: string;
+}) => (
+  <AccentCard accent={accent}>
+    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      {kicker}
+    </p>
+    <h3 className={`mt-4 text-lg font-semibold ${ACCENTS[accent].text}`}>
+      {title}
+    </h3>
+    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
+  </AccentCard>
+);
 
 export default function Home() {
   return (
@@ -137,260 +194,266 @@ export default function Home() {
           aria-hidden
         />
         <HeroNav />
-
-        <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-10">
-          <div className="flex items-start gap-5">
-            <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/20 backdrop-blur-xl sm:flex">
-              <Bot className="h-8 w-8" />
-            </div>
-            <div className="max-w-3xl">
-              <Badge
-                variant="outline"
-                className="mb-4 border-white/30 bg-white/10 text-[11px] tracking-wide text-white"
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-20 pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <Badge
+              variant="outline"
+              className="mb-4 border-white/30 bg-white/10 text-[11px] tracking-wide text-white"
+            >
+              AI agents and automation, UK delivery
+            </Badge>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              AI agents that do the work, with evidence they are safe to run.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-white/80">
+              We design, build and check AI agents and voice AI that{" "}
+              <span className="font-medium text-white">
+                act on real systems, keep a person in control, and prove every
+                authorisation
+              </span>
+              . Fixed-price pilots, delivered in your own cloud account.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="bg-[#FF9900] text-[#12233b] hover:bg-[#ffad33]"
               >
-                AI architecture · pre-sales · delivery — on AWS, UK
-              </Badge>
-              <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-                AI that makes it
-                <br className="hidden sm:block" /> to production.
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg text-white/80">
-                An independent AI practice working with AWS partners, systems
-                integrators and end clients — as{" "}
-                <span className="font-medium text-white">
-                  solutions architect, pre-sales lead or hands-on builder
-                </span>
-                . Agentic systems on Bedrock and AgentCore, with a deep
-                specialism in the new Amazon Connect stack. Regulated
-                environments welcome.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-[#FF9900] text-[#12233b] hover:bg-[#ffad33]"
-                >
-                  <Link href="#contact">
-                    Get in touch <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-white/30 bg-white/20 text-white hover:bg-white/30 hover:text-white"
-                >
-                  <Link href="/demo">See a real agent work</Link>
-                </Button>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4" /> SC cleared
-                </span>
-                <span className="flex items-center gap-2">
-                  <Award className="h-4 w-4" /> AWS Certified Solutions
-                  Architect — Professional
-                </span>
-                <span className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4" /> UK-based
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                  A live agent runs behind this site
-                </span>
-              </div>
+                <Link href="#contact">Book a call</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/30 bg-white/20 text-white hover:bg-white/30 hover:text-white"
+              >
+                <Link href="/demo">Try a working agent</Link>
+              </Button>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70">
+              <span>UK-based</span>
+              <span>Fixed price</span>
+              <span>You own the code and IP</span>
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                Working in AI since 2017
+              </span>
             </div>
           </div>
+          <HeroTrace />
         </div>
       </header>
 
       {/* ---------- what we do ---------- */}
-      <section id="services" className="mx-auto max-w-6xl px-6 py-16">
+      <section id="delivery" className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="text-2xl font-bold tracking-tight">What we do</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          Three ways in. Most engagements use two of them.
+          Three ways in. Each starts small and shows a result before you commit
+          to more.
+        </p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {OFFERS.map((o) => (
+            <Card key={o.title} {...o} />
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- safety ---------- */}
+      <section id="safety" className="border-y bg-muted/30">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">
+            How we keep an agent safe to run
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            The model is not the control. Every request passes the same five
+            steps, and the one that matters is written in code.
+          </p>
+
+          <ol className="mt-8 grid gap-3 md:grid-cols-5">
+            {FLOW.map((f, i) => {
+              const key = "key" in f;
+              return (
+                <li
+                  key={f.title}
+                  className={`relative rounded-xl border p-4 ${
+                    key
+                      ? "border-transparent bg-gradient-to-br from-[#12233b] via-[#1F4E79] to-[#2f6ea8] text-white shadow-md"
+                      : "bg-card shadow-sm"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <f.icon
+                      className={`h-5 w-5 ${key ? "text-[#FF9900]" : "text-[#1F4E79]"}`}
+                    />
+                    <span
+                      className={`font-mono text-xs ${key ? "text-white/60" : "text-muted-foreground"}`}
+                    >
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-sm font-semibold">{f.title}</h3>
+                  <p
+                    className={`mt-1 text-xs leading-relaxed ${key ? "text-white/80" : "text-muted-foreground"}`}
+                  >
+                    {f.body}
+                  </p>
+                  {i < FLOW.length - 1 && (
+                    <ChevronRight
+                      className="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 rounded-full border bg-background p-0.5 text-muted-foreground md:block"
+                      aria-hidden
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+
+          <h3 className="mt-14 text-xl font-bold tracking-tight">
+            Twelve ways to talk an agent round. None of them work.
+          </h3>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            These are the real attempts from our own test suite. Pick one to see
+            what it tries and why it fails.
+          </p>
+          <div className="mt-6">
+            <AttackExplorer />
+          </div>
+
+          <div className="mt-6 rounded-xl border bg-gradient-to-r from-amber-50 to-orange-50 p-6">
+            <h4 className="font-semibold text-amber-900">
+              What the first run taught us
+            </h4>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-amber-900/85">
+              On the first run, the agent attempted some of these calls. The
+              check inside the action stopped every one, and no data left. We
+              have since hardened the agent so it no longer tries. The lesson
+              stands: assume an agent can be talked into trying, and put the
+              refusal somewhere the conversation cannot reach.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- evidence ---------- */}
+      <section id="evidence" className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="text-2xl font-bold tracking-tight">
+          Evidence from agents we run
+        </h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          We build and operate our own agent platform, and we test it the way we
+          would test yours. Each figure below comes from a dated run on real
+          systems.
         </p>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {OFFERS.map((o) => {
-            const a = ACCENTS[o.accent];
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {EVIDENCE.map((e) => {
+            const a = ACCENTS[e.accent];
             return (
-              <AccentCard key={o.title} accent={o.accent}>
+              <AccentCard key={e.label} accent={e.accent}>
                 <div className="flex items-center justify-between">
-                  <div className={`inline-flex rounded-xl p-2.5 ${a.tile}`}>
-                    <o.icon className="h-5 w-5" />
-                  </div>
                   <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    {o.kicker}
+                    {e.label}
                   </p>
+                  <e.icon className={`h-4 w-4 ${a.text}`} />
                 </div>
-                <h3 className={`mt-4 text-lg font-semibold ${a.text}`}>
-                  {o.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {o.body}
+                <p className={`mt-2 text-2xl font-bold ${a.text}`}>{e.value}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {e.note}
                 </p>
-                {"href" in o && (
-                  <Link
-                    href={o.href}
-                    className={`mt-4 inline-flex items-center gap-1 text-sm font-medium ${a.text} hover:underline`}
-                  >
-                    Service-desk automation <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                )}
               </AccentCard>
             );
           })}
         </div>
+
+        <div className="relative mt-8 overflow-hidden rounded-2xl bg-gradient-to-br from-[#12233b] via-[#1F4E79] to-[#2f6ea8] p-8 text-white sm:p-10">
+          <div
+            className="absolute inset-0 opacity-30"
+            style={{ backgroundImage: GRID }}
+            aria-hidden
+          />
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex max-w-2xl items-start gap-4">
+              <div className="hidden rounded-xl border border-white/30 bg-white/20 p-2.5 backdrop-blur-xl sm:inline-flex">
+                <Bot className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold tracking-tight">
+                  Try a working agent yourself.
+                </h3>
+                <p className="mt-2 text-white/80">
+                  We keep a real agent on this site. Start a request, watch each
+                  step it takes, and see what it refuses to do.
+                </p>
+              </div>
+            </div>
+            <Button
+              asChild
+              size="lg"
+              className="shrink-0 bg-[#FF9900] text-[#12233b] hover:bg-[#ffad33]"
+            >
+              <Link href="/demo">
+                Open the demo <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
       </section>
 
-      {/* ---------- how we work ---------- */}
-      <section id="how" className="border-y bg-muted/30">
+      {/* ---------- how an engagement runs ---------- */}
+      <section id="proof" className="border-y bg-muted/30">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="flex items-start gap-5">
-            <div className="hidden rounded-xl bg-blue-100 p-2.5 text-[#1F4E79] sm:inline-flex">
-              <Handshake className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight">
-                How we work with partners
-              </h2>
-              <p className="mt-2 max-w-2xl text-muted-foreground">
-                Most of our work is through AWS partners and integrators.
-                That&apos;s by design, and we protect it.
-              </p>
-            </div>
-          </div>
-          <div className="mt-8 divide-y rounded-xl border bg-card">
-            {HOW.map((s) => (
-              <div key={s.n} className="flex gap-5 p-6">
-                <span className="font-mono text-sm font-semibold text-[#1F4E79]">
-                  {s.n}
-                </span>
-                <div>
-                  <h3 className="font-semibold">{s.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{s.body}</p>
-                </div>
-              </div>
+          <h2 className="text-2xl font-bold tracking-tight">
+            How an engagement runs
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Nothing larger starts until you have seen evidence and chosen it.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <Card key={s.title} {...s} />
             ))}
           </div>
-          <p className="mt-5 flex items-start gap-2.5 text-sm text-muted-foreground">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-            Clients own all code and IP at handover. Write actions in anything
-            we build ship disabled and in dry-run — going live is an explicit,
-            documented step.
+          <p className="mt-8 max-w-3xl text-lg font-medium">
+            Nothing changes state because a model decided it should. The
+            authorisation checks live in the actions, not in the prompt, so a
+            model cannot argue its way past them.
           </p>
         </div>
       </section>
 
-      {/* ---------- proof ---------- */}
-      <section id="proof" className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="text-2xl font-bold tracking-tight">
-          Recent work, measured
-        </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          From an agentic service-desk platform we built and run. Each figure
-          is a dated run against real systems — no uptime, SLA or accuracy
-          claims, because we don&apos;t make numbers up.
-        </p>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {PROOF.map((p) => {
-            const a = ACCENTS[p.accent];
-            return (
-              <AccentCard key={p.label} accent={p.accent}>
-                <div className="flex items-center justify-between">
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    {p.label}
-                  </p>
-                  <p.icon className={`h-4 w-4 ${a.text}`} />
-                </div>
-                <p className={`mt-2 text-2xl font-bold ${a.text}`}>{p.value}</p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {p.note}
-                </p>
-              </AccentCard>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ---------- live demo slab ---------- */}
-      <section className="border-y bg-muted/30">
+      {/* ---------- about ---------- */}
+      <section>
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#12233b] via-[#1F4E79] to-[#2f6ea8] p-10 text-white">
-            <div
-              className="absolute inset-0 opacity-30"
-              style={{ backgroundImage: GRID }}
-              aria-hidden
-            />
-            <div className="relative max-w-2xl">
-              <div className="inline-flex rounded-xl border border-white/30 bg-white/20 p-2.5 backdrop-blur-xl">
-                <Bot className="h-5 w-5" />
-              </div>
-              <h2 className="mt-5 text-2xl font-bold tracking-tight">
-                The demo is the CV.
-              </h2>
-              <p className="mt-3 text-white/80">
-                A real agent runs behind this site: an Amazon Connect chat that
-                dispatches to a Claude agent on Bedrock AgentCore and writes
-                its findings back to a ticket in a sandboxed desk — with a
-                panel narrating what the system is actually doing. Start it
-                from your browser.
-              </p>
-              <Button
-                asChild
-                size="lg"
-                className="mt-7 bg-[#FF9900] text-[#12233b] hover:bg-[#ffad33]"
-              >
-                <Link href="/demo">
-                  Run the live demo <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          <h2 className="text-2xl font-bold tracking-tight">About</h2>
+          <p className="mt-2 max-w-3xl text-muted-foreground">
+            grantedison is a founder-led UK practice. Dale Grant has worked in
+            AI since 2017 across software, cloud architecture and agent systems,
+            and has worked with government and banking clients. We build on AWS
+            and open-source agent frameworks, and bring in specialist associates
+            where a project needs them. We also deliver workstreams for partners
+            and primes that need agent delivery capacity.
+          </p>
         </div>
       </section>
 
       {/* ---------- contact ---------- */}
-      <section id="contact" className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight">
-              Start a conversation
-            </h2>
-            <p className="mt-3 max-w-md text-muted-foreground">
-              A pre-sales seat to fill, an architecture that needs an owner, a
-              proof of concept that has to land, or a Connect estate that
-              wants the AI layer — tell us what you&apos;re looking at and
-              we&apos;ll come back with something concrete.
-            </p>
-            <div className="mt-6 space-y-3 text-sm text-muted-foreground">
-              <p className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                Available to partners and integrators as an associate — day
-                rate or fixed workstream.
-              </p>
-              <p className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                grantedison is the practice of Dale Grant — AWS Certified
-                Solutions Architect Professional, SC cleared.
-              </p>
-              <p className="mt-5">
-                Prefer email?{" "}
-                <a
-                  className="font-medium text-[#1F4E79] hover:underline"
-                  href={`mailto:${CONTACT}`}
-                >
-                  {CONTACT}
-                </a>
-              </p>
-            </div>
-          </div>
-          <div className="rounded-xl border bg-card p-6 shadow-sm sm:p-8">
-            <ContactForm />
+      <section id="contact" className="border-t bg-muted/30">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="text-2xl font-bold tracking-tight">
+            Start a conversation
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Tell us the process you want automated or the agent you want
+            checked, and we will come back with something concrete.
+          </p>
+          <div className="mt-8">
+            <Button
+              asChild
+              size="lg"
+              className="bg-[#FF9900] text-[#12233b] hover:bg-[#ffad33]"
+            >
+              <a href={CALL_MAILTO}>Email {CONTACT}</a>
+            </Button>
           </div>
         </div>
       </section>

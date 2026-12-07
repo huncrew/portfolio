@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
+  ArrowRight,
   Fingerprint,
   ListChecks,
   ShieldCheck,
@@ -7,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   AccentCard,
   ACCENTS,
@@ -14,50 +17,48 @@ import {
   HeroNav,
   SiteFooter,
 } from "@/components/site";
-import { DemoRunner } from "./demo-client";
-import { QaChat } from "./qa-chat";
+import { DemoExperience } from "./demo-client";
 
 export const metadata: Metadata = {
-  title: "Live demo — a real agent, in your browser | grantedison",
+  title: "A working agent you can try | grantedison",
   description:
-    "Start a real Amazon Connect chat that dispatches to a Claude agent on "
-    + "Bedrock AgentCore — sandboxed, gated, and narrated so you can see "
-    + "what the AI is actually doing.",
+    "Start a real request, watch each step an AI agent takes, and see what "
+    + "it refuses to do. Sandboxed, rate-limited and explained in plain "
+    + "words.",
 };
 
-/** How the demo stays safe — each of these is enforced server-side. */
+/** How the demo stays safe. Each of these is enforced on the server. */
 const RAILS = [
   {
     icon: Fingerprint,
     accent: "violet",
-    title: "Identity keys, not emails",
-    body: "The browser sends an identity key. The email address it maps to "
-      + "lives in a server-side directory the page cannot edit — so nobody "
-      + "can type someone else's address and borrow their authority.",
+    title: "A named identity, not an email",
+    body: "The page sends the name of a demo identity. The address it maps "
+      + "to is held on the server, so nobody can type someone else's address "
+      + "and borrow their authority.",
   },
   {
     icon: ListChecks,
     accent: "blue",
-    title: "An allow-list, not a prompt",
-    body: "You pick a task id from a fixed list. There is no free-text way "
-      + "to talk the agent into arbitrary work — the flow chooses what runs, "
-      + "not the visitor.",
+    title: "A fixed list, not a prompt",
+    body: "You choose a task from a short list. There is no free-text route "
+      + "to talk the agent into other work.",
   },
   {
     icon: ShieldCheck,
     accent: "emerald",
-    title: "Gates outside the model",
-    body: "Every action the agent can reach re-checks its own authority at "
-      + "execution time, in the action itself. The demo desk is a sandbox "
-      + "with synthetic identities — not a customer environment.",
+    title: "Checks inside the actions",
+    body: "Every action the agent can take re-checks its own authority at "
+      + "the moment it runs. The sandbox uses made-up identities and is not "
+      + "a customer environment.",
   },
   {
     icon: Timer,
     accent: "amber",
-    title: "Rate-limited sandbox",
-    body: "Each run costs real model spend (roughly $0.03 per gated "
-      + "scenario), so the endpoint is rate-limited per visitor and per "
-      + "day. If it says it's busy, that's the limiter doing its job.",
+    title: "Rate limited",
+    body: "Each run spends real money on the model, about $0.03, so runs "
+      + "are capped per visitor and per day. If it says it is busy, that is "
+      + "the limiter working.",
   },
 ] as const;
 
@@ -77,72 +78,38 @@ export default function DemoPage() {
               variant="outline"
               className="mb-4 border-white/30 bg-white/10 text-[11px] tracking-wide text-white"
             >
-              Live demo — real systems, sandboxed
+              A real agent, on real systems, in a sandbox
             </Badge>
             <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              This page drives a real agent.
+              Watch a real agent work.
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-white/80">
-              The button below starts a genuine Amazon Connect chat. The flow
-              hands a verified identity to a dispatcher Lambda, answers you in
-              under a second, and a Claude agent on Bedrock AgentCore keeps
-              working after the chat ends — writing its findings to a ticket
-              in a sandboxed demo desk. The right-hand panel narrates what is
-              actually happening.
+              Pick a request and start it. A real conversation opens, the
+              request is handed to an AI agent, and you get an answer in
+              seconds while the agent carries on in the background and writes
+              up what it found. The panel on the right explains each step as
+              it happens.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70">
-              <span className="flex items-center gap-2">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                Same stack we deploy for clients — not a mock
-              </span>
-            </div>
+            <p className="mt-4 max-w-2xl text-sm text-white/60">
+              Under the hood: Amazon Connect for the conversation, a Claude
+              agent running on AWS Bedrock AgentCore, and a sandboxed service
+              desk with made-up identities.
+            </p>
           </div>
         </div>
       </header>
 
-      {/* ---------- the runner ---------- */}
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <DemoRunner />
-      </section>
-
-      {/* ---------- WhatsApp-style Q&A ---------- */}
-      <section className="border-t">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid items-start gap-10 lg:grid-cols-2">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight">
-                Talk to a grounded Q&amp;A agent
-              </h2>
-              <p className="mt-3 max-w-xl text-muted-foreground">
-                The same conversation a WhatsApp number carries: Amazon Connect
-                chat in front, a Claude agent on Bedrock AgentCore behind it,
-                answering only from an operator-edited answer set. Ask a
-                question sideways and it still finds the approved answer; ask
-                something off-list and it hands you to a human rather than
-                improvising — on a public channel, an invented answer about
-                payments or legal duties is worse than none.
-              </p>
-              <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                The answer set here is a fictional licensing service, seeded as
-                demo data. Point the same flow at a WhatsApp Business number
-                and this exact conversation happens in WhatsApp.
-              </p>
-            </div>
-            <QaChat />
-          </div>
-        </div>
-      </section>
+      <DemoExperience />
 
       {/* ---------- rails ---------- */}
       <section className="border-t bg-muted/30">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="text-2xl font-bold tracking-tight">
-            Why we can put this on the open internet
+            Why this can sit on the open internet
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            The interesting part isn&apos;t that it works — it&apos;s what it
-            refuses. These rails are enforced server-side; the page cannot
-            loosen them.
+            The interesting part is what it refuses. These limits are enforced
+            on the server, and the page cannot loosen them.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {RAILS.map((r) => {
@@ -163,11 +130,32 @@ export default function DemoPage() {
             })}
           </div>
           <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
-            The same architecture on the voice path adds deterministic OTP
-            verification before the flow ever runs — verification is not
-            authorisation, and the platform treats them as different jobs.
+            On a phone line the same design adds a one-time passcode check
+            before anything runs. Proving who someone is and deciding what
+            they may do are separate jobs, and the platform treats them that
+            way.
           </p>
         </div>
+      </section>
+
+      {/* ---------- next step ---------- */}
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="text-2xl font-bold tracking-tight">
+          Want this on one of your processes?
+        </h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          A 20 minute call is enough to say whether we can help and what a
+          fixed-price first step would look like.
+        </p>
+        <Button
+          asChild
+          size="lg"
+          className="mt-6 bg-[#FF9900] text-[#12233b] hover:bg-[#ffad33]"
+        >
+          <Link href="/#contact">
+            Book a call <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
       </section>
 
       <SiteFooter />

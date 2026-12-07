@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
+const geist = Geist({ subsets: ["latin"] });
+
 export const metadata: Metadata = {
-  title: "grantedison — AI architecture, pre-sales and delivery on AWS",
+  title: "grantedison | AI agents and automation, UK delivery",
   description:
-    "An independent UK AI practice working with AWS partners, integrators "
-    + "and end clients — solutions architecture, pre-sales and hands-on "
-    + "build of agentic systems on Bedrock and AgentCore, with a deep "
-    + "specialism in the new Amazon Connect stack. SC cleared.",
+    "grantedison designs, builds and checks AI agents and voice AI for UK "
+    + "organisations.",
   metadataBase: new URL("https://grantedison.com"),
   openGraph: {
-    title: "grantedison — AI architecture, pre-sales and delivery on AWS",
+    title: "grantedison | AI agents and automation, UK delivery",
     description:
-      "Solutions architecture, pre-sales and delivery of agentic AI on AWS, "
-      + "through partners or direct. SC cleared, UK-based.",
+      "AI agents that do the work, with evidence they are safe to run. "
+      + "Try a working agent on the site.",
     url: "https://grantedison.com",
     siteName: "grantedison",
     type: "website",
@@ -25,7 +26,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB">
-      <body className="antialiased">{children}</body>
+      <body className={`${geist.className} antialiased`}>{children}</body>
     </html>
   );
 }

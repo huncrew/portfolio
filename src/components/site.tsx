@@ -7,6 +7,7 @@ export const GRID =
   "url(\"data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='g' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3C/svg%3E\")";
 
 export const CONTACT = "dale@grantedison.com";
+export const CALL_MAILTO = `mailto:${CONTACT}?subject=20%20minute%20call`;
 
 export const ACCENTS: Record<
   string,
@@ -53,9 +54,10 @@ export const Wordmark = ({ onDark = false }: { onDark?: boolean }) => (
 );
 
 const NAV_LINKS = [
-  { label: "What we do", href: "/#services" },
-  { label: "Partners", href: "/#how" },
-  { label: "Proof", href: "/#proof" },
+  { label: "What we do", href: "/#delivery" },
+  { label: "Safety", href: "/#safety" },
+  { label: "Evidence", href: "/#evidence" },
+  { label: "How it runs", href: "/#proof" },
   { label: "Live demo", href: "/demo" },
 ];
 
@@ -83,7 +85,7 @@ export const HeroNav = () => (
           variant="outline"
           className="border-white/30 bg-white/20 text-white hover:bg-white/30 hover:text-white"
         >
-          <Link href="/#contact">Get in touch</Link>
+          <Link href="/#contact">Book a call</Link>
         </Button>
       </div>
     </nav>
@@ -116,16 +118,9 @@ export const AccentCard = ({
 
 export const SiteFooter = () => (
   <footer className="border-t">
-    <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-      <p>
-        <Wordmark /> <span className="ml-1">— AI architecture, pre-sales and delivery on AWS, UK</span>
-      </p>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span>SC-cleared · AWS-certified delivery</span>
-        <a className="hover:text-foreground" href={`mailto:${CONTACT}`}>
-          {CONTACT}
-        </a>
-      </div>
+    <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-muted-foreground">
+      grantedison is a trading name of Grantcloud Limited, registered in
+      England and Wales, company number 16362235.
     </div>
   </footer>
 );
