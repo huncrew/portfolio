@@ -143,6 +143,22 @@ const portfolioProjects = [
     tech: ["Bedrock AgentCore", "Claude Agent SDK", "MCP", "Lambda", "Entra / Graph"],
   },
   {
+    id: "livekit",
+    title: "LiveKit Voice Agent + Robot",
+    subtitle: "Live demo: talk to it, then watch it move",
+    description:
+      "Two voice agents and a simulated robot sharing one LiveKit room. Ask about an order, get handed from the front desk to the floor operator, and watch the robot drive there on live video. You can take the controls at any point.",
+    url: "/livekit",
+    gradient: "from-emerald-500 to-cyan-600",
+    features: [
+      "Realtime Voice over WebRTC",
+      "Agent-to-Agent Handover",
+      "Robot Teleoperation",
+      "Self-hosted on AWS",
+    ],
+    tech: ["LiveKit", "LiveKit Agents", "Nova Sonic", "Python", "EC2"],
+  },
+  {
     id: "connect",
     title: "Agentic Amazon Connect",
     subtitle: "Live demo — a real agent, in your browser",
