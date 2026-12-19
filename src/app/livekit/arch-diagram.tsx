@@ -67,7 +67,7 @@ export function ArchDiagram() {
       <text x={20} y={500} fill="#64748b" fontSize={13} fontWeight={600}>Phone calls (built and tested locally, not switched on here)</text>
       <Box x={20} y={525} w={200} h={92} title="Phone caller" accent="#64748b" dashed lines={["Any landline or mobile"]} />
       <Box x={360} y={525} w={220} h={92} title="LiveKit SIP" accent="#64748b" dashed lines={["Caller joins the same room", "as another participant"]} />
-      <Box x={680} y={525} w={230} h={92} title="Amazon Connect" accent="#64748b" dashed lines={["Only if a human team is there", "Agent transfers the call out"]} />
+      <Box x={680} y={525} w={230} h={92} title="Amazon Connect" accent="#64748b" dashed lines={["Not built yet: hand the call", "to a human team"]} />
       <Link d="M224 571 H356" dashed />
       <Label x={290} y={556} lines={["SIP trunk"]} />
       <Link d="M470 521 V314" dashed />
