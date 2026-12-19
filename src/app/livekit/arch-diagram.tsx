@@ -32,7 +32,7 @@ const Label = ({ x, y, lines, anchor = "middle" }: { x: number; y: number; lines
 export function ArchDiagram() {
   return (
     <svg viewBox="0 0 1180 650" role="img" className="w-full min-w-[900px]" fontFamily="inherit"
-      aria-label="Architecture: the browser gets a token from a session API, then joins a LiveKit room over WebRTC. A voice agent worker and a simulated robot join the same room. The agent streams speech to Amazon Nova Sonic on Bedrock. Phone callers and a human contact centre can be added over SIP.">
+      aria-label="Architecture: the browser gets a token from a session API, then joins a LiveKit room over WebRTC. A voice agent worker and a simulated robot join the same room. The agent uses either Amazon Transcribe, Claude and Amazon Polly, or Amazon Nova Sonic. Phone callers and a human contact centre can be added over SIP.">
       <defs>
         <marker id="lk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 z" fill="#64748b" />
@@ -48,7 +48,7 @@ export function ArchDiagram() {
       <Box x={360} y={200} w={220} h={110} title="LiveKit server" accent="#22d3ee" lines={["One room per call", "Routes audio, video, data", "Everyone is a participant"]} />
       <Box x={680} y={70} w={210} h={130} title="Voice agents" accent="#a855f7" lines={["LiveKit Agents worker", "Tiffany: front desk", "Matthew: floor operator", "Tools and handover"]} />
       <Box x={680} y={300} w={210} h={130} title="Robot (simulated)" accent="#34d399" lines={["Camera as a video track", "Sensors as a data track", "Missions as RPC", "Stop logic lives here"]} />
-      <Box x={980} y={70} w={180} h={130} title="Amazon Bedrock" accent="#fb923c" lines={["Nova Sonic", "Speech in, speech out", "us-east-1"]} />
+      <Box x={980} y={70} w={180} h={130} title="AWS AI models" accent="#fb923c" lines={["Transcribe, Claude, Polly", "or", "Nova Sonic on its own"]} />
 
       <Link d="M120 200 V116 H356" />
       <Label x={238} y={92} lines={["1. HTTPS: ask for", "a room and token"]} />
@@ -64,7 +64,7 @@ export function ArchDiagram() {
       <Label x={935} y={112} lines={["speech"]} />
 
       {/* Phone extension */}
-      <text x={20} y={500} fill="#64748b" fontSize={13} fontWeight={600}>Optional next step: phone calls (not running in this demo)</text>
+      <text x={20} y={500} fill="#64748b" fontSize={13} fontWeight={600}>Phone calls (built and tested locally, not switched on here)</text>
       <Box x={20} y={525} w={200} h={92} title="Phone caller" accent="#64748b" dashed lines={["Any landline or mobile"]} />
       <Box x={360} y={525} w={220} h={92} title="LiveKit SIP" accent="#64748b" dashed lines={["Caller joins the same room", "as another participant"]} />
       <Box x={680} y={525} w={230} h={92} title="Amazon Connect" accent="#64748b" dashed lines={["Only if a human team is there", "Agent transfers the call out"]} />

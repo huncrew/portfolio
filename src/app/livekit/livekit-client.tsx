@@ -26,6 +26,11 @@ type Phase = "checking" | "offline" | "ready" | "connecting" | "live" | "ended";
 type Line = { id: string; who: "you" | "agent"; text: string };
 type Event = { id: number; kind: string; text: string };
 
+const VOICES = [
+  { mode: "pipeline", name: "Three models", detail: "Amazon Transcribe listens, Claude thinks, Amazon Polly speaks" },
+  { mode: "sonic", name: "One speech model", detail: "Amazon Nova Sonic hears and speaks directly" },
+] as const;
+
 const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
   ArrowUp: "up", w: "up", ArrowDown: "down", s: "down", ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right",
 };
@@ -72,6 +77,7 @@ function drawMap(canvas: HTMLCanvasElement, t: Telemetry) {
 
 export function LiveKitDemo() {
   const [phase, setPhase] = useState<Phase>("checking");
+  const [mode, setMode] = useState<(typeof VOICES)[number]["mode"]>("pipeline");
   const [error, setError] = useState("");
   const [tele, setTele] = useState<Telemetry | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
@@ -159,7 +165,9 @@ export function LiveKitDemo() {
         }
       });
 
-      const res = await fetch(`${API}/session`, { method: "POST" });
+      const res = await fetch(`${API}/session`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mode }),
+      });
       const s = await res.json();
       if (!res.ok) throw new Error(s.error ?? "The demo could not start.");
       await r.connect(s.url, s.token);
@@ -265,8 +273,20 @@ export function LiveKitDemo() {
             <h2 className="text-2xl font-semibold mb-2">{phase === "ended" ? "Call ended" : "Start a call"}</h2>
             <p className="text-gray-400 max-w-xl mb-6">
               You&apos;ll need a microphone. Try: &ldquo;Where is order 1042? Can you send the robot to check?&rdquo;
-              Calls last up to five minutes. Your voice is sent to Amazon Bedrock to generate replies, and this demo doesn&apos;t record it.
+              Calls last up to five minutes. Your voice is sent to AWS to generate replies, and this demo doesn&apos;t record it.
             </p>
+            <fieldset className="mb-6" disabled={phase === "connecting"}>
+              <legend className="text-sm text-gray-300 mb-2">Choose how the agent works</legend>
+              <div className="grid gap-3 sm:grid-cols-2 max-w-2xl">
+                {VOICES.map((v) => (
+                  <label key={v.mode} className={`cursor-pointer rounded-xl border p-4 ${mode === v.mode ? "border-cyan-400 bg-cyan-500/10" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
+                    <input type="radio" name="voice-mode" value={v.mode} checked={mode === v.mode} onChange={() => setMode(v.mode)} className="accent-cyan-400 mr-2" />
+                    <span className="font-semibold">{v.name}</span>
+                    <span className="block text-sm text-gray-400 mt-1">{v.detail}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <button
               onClick={start}
               disabled={phase === "connecting" || phase === "checking"}

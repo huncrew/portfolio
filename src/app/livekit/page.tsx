@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "LiveKit demo: talk to an agent, watch it move a robot | Dale Grant",
   description:
     "A voice agent, a specialist handover and a simulated robot sharing one LiveKit room, "
-    + "self-hosted on AWS with Amazon Nova Sonic.",
+    + "self-hosted on AWS, with a choice of separate speech models or one speech-to-speech model.",
 };
 
 const CHOICES = [
